@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leonardo Herrera Trinidad · Desarrollador web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12142a; --surface:#1b1e3a; --line:#2e3258; --text:#ecebf5; --muted:#a3a6c4;
+  --accent:#d8b98a; --accent2:#8e9bff; --on-accent:#12142a;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#f4f5fb; --surface:#ffffff; --line:#dcdeef; --text:#1a1d3a; --muted:#585c80;
+    --accent:#8a6a3a; --accent2:#4a58d6; --on-accent:#ffffff; color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f4f5fb; --surface:#ffffff; --line:#dcdeef; --text:#1a1d3a; --muted:#585c80;
+  --accent:#8a6a3a; --accent2:#4a58d6; --on-accent:#ffffff; color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#12142a; --surface:#1b1e3a; --line:#2e3258; --text:#ecebf5; --muted:#a3a6c4;
+  --accent:#d8b98a; --accent2:#8e9bff; --on-accent:#12142a; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+section{padding:5.5rem 0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:2rem}
+p{margin:0 0 1rem;max-width:62ch}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-size:1.5rem;text-decoration:none}
+nav ul{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0;align-items:center}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem;transition:color .2s}
+nav a:hover,nav a.active{color:var(--text)}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+.icon-btn:hover{border-color:var(--accent)}
+#menu{display:none}
+@media (max-width:720px){
+  #menu{display:inline-block}
+  nav ul{position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:flex-start;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 1.25rem;display:none}
+  nav ul.open{display:flex}
+  nav li{width:100%}
+  nav li a{display:block;padding:.85rem 0}
+  .tools{display:flex;gap:.5rem}
+}
+
+/* Hero */
+.hero{padding:7rem 0 5rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-12%;top:-10%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--accent2),transparent 65%);opacity:.22;pointer-events:none}
+.role{color:var(--accent);font-weight:500;margin-bottom:1.25rem}
+h1{font-size:clamp(3.2rem,11vw,8rem);letter-spacing:-.02em;margin-bottom:1.5rem}
+h1 span{display:block;color:var(--muted);font-style:italic}
+.lead{font-size:1.25rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--line);transition:transform .2s,background .2s}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:no-preference){
+  .hero .wrap>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero .wrap>*:nth-child(2){animation-delay:.1s}.hero .wrap>*:nth-child(3){animation-delay:.2s}.hero .wrap>*:nth-child(4){animation-delay:.3s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+
+/* About */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
+.skills{display:flex;flex-wrap:wrap;gap:.6rem;align-content:flex-start}
+.chip{border:1px solid var(--line);background:var(--surface);padding:.4rem .95rem;border-radius:999px;font-size:.92rem}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:1.5rem}}
+
+/* Projects */
+.project{border-top:1px solid var(--line)}
+.project:last-child{border-bottom:1px solid var(--line)}
+.p-head{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:140px 1fr auto;gap:1.75rem;align-items:center;padding:1.75rem 0}
+.thumb{height:92px;border-radius:14px;background:var(--g);position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:auto 14px 14px 14px;height:34px;border-radius:8px;background:rgba(255,255,255,.22)}
+.p-head h3{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:.35rem}
+.p-head small{color:var(--muted);font-size:.95rem}
+.plus{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:1.3rem;transition:transform .3s,background .3s}
+.p-head:hover .plus{border-color:var(--accent)}
+.project.open .plus{transform:rotate(45deg);background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.p-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.project.open .p-body{grid-template-rows:1fr}
+.p-inner{overflow:hidden;padding-left:calc(140px + 1.75rem)}
+.p-inner>div{padding-bottom:1.75rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1.25rem}
+.tags span{font-size:.85rem;color:var(--accent2);border:1px solid var(--line);padding:.15rem .7rem;border-radius:6px}
+.gallery{columns:3 200px;column-gap:1rem;margin-bottom:1.25rem}
+.gallery img{width:100%;height:auto;margin:0 0 1rem;break-inside:avoid;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:block;cursor:zoom-in}
+dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:96vw;max-height:94vh;display:block;border-radius:10px;cursor:zoom-out}
+.links a{margin-right:1.25rem;color:var(--accent)}
+@media (max-width:640px){
+  .p-head{grid-template-columns:84px 1fr auto;gap:1rem}
+  .thumb{height:70px}
+  .p-inner{padding-left:0}
+}
+
+/* Contact */
+.contact{background:var(--surface);border-block:1px solid var(--line);text-align:center}
+.contact p{margin-inline:auto}
+.contact h2{font-size:clamp(2.4rem,6vw,4.5rem)}
+.mail{font-family:var(--serif);font-size:clamp(1.4rem,4vw,2.4rem);color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+.social{display:flex;justify-content:center;gap:1.5rem;margin-top:2rem;flex-wrap:wrap}
+.social a{color:var(--muted);text-decoration:none}.social a:hover{color:var(--text)}
+footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio">Leonardo Herrera Trinidad</a>
+    <nav aria-label="Principal">
+      <ul id="links">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="tools" style="display:flex;gap:.5rem">
+      <button class="icon-btn" id="theme" aria-label="Cambiar tema">◐</button>
+      <button class="icon-btn" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <p class="role">Desarrollador Web · México</p>
+      <h1>Leonardo<span>Herrera Trinidad</span></h1>
+      <p class="lead">Construyo sitios y aplicaciones claras, rápidas y cómodas de usar. Me gusta cuidar el detalle, tanto en el código como en el diseño.</p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="#contacto">Contactarme</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="wrap">
+      <h2>Sobre mí</h2>
+      <div class="about">
+        <div>
+          <p>Soy desarrollador con experiencia creando interfaces web accesibles y adaptables a cualquier pantalla. Trabajo desde la idea hasta la publicación del proyecto.</p>
+          <p>Estoy buscando un equipo donde pueda seguir aprendiendo y aportar desde el primer día. Cuando no programo, pruebo herramientas nuevas y leo sobre diseño.</p>
+        </div>
+        <div class="skills" aria-label="Tecnologías">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Diseño responsivo</span><span class="chip">Accesibilidad</span>
+          <span class="chip">PHP</span><span class="chip">Java</span><span class="chip">phpMyAdmin</span>
+          <span class="chip">MySQL</span><span class="chip">Python</span><span class="chip">SQLite</span>
+          <span class="chip">XAMPP</span><span class="chip">MAMP</span><span class="chip">Android Studio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <h2>Proyectos</h2>
+
+      <article class="project open">
+        <button class="p-head" aria-expanded="true">
+          <div class="thumb" style="--g:linear-gradient(135deg,#8e9bff,#4a58d6)"></div>
+          <div><h3>Consultorio Dental</h3><small>Aplicación web · 2025</small></div>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="p-body"><div class="p-inner"><div>
+          <p>Sitio web para un consultorio dental con cuentas de paciente. Los usuarios se registran, inician sesión, agendan citas y consultan las que tienen pendientes; sin sesión iniciada el sistema lo avisa. Incluye especialidades, ubicación en mapa, métodos de pago y una base de datos MySQL con pacientes, tratamientos y citas.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>php</span><span>phpMyAdmin</span><span>MySQL</span><span>Responsivo</span><span>API</span></div>
+          <div class="gallery">
+            <img src="img/inicio.jpeg" alt="Página de inicio" loading="lazy">
+            <img src="img/inicio2.jpeg" alt="Video educativo y sobre nosotros" loading="lazy">
+            <img src="img/especialidades.jpeg" alt="Áreas especializadas" loading="lazy">
+            <img src="img/ubicacion.jpeg" alt="Mapa de ubicación" loading="lazy">
+            <img src="img/agendarctsc.jpeg" alt="Agendar cita sin sesión iniciada" loading="lazy">
+            <img src="img/verctsc.jpeg" alt="Ver citas sin sesión iniciada" loading="lazy">
+            <img src="img/agendarct.jpeg" alt="Formulario para agendar cita" loading="lazy">
+            <img src="img/verct.jpeg" alt="Lista de citas del paciente" loading="lazy">
+            <img src="img/crear.jpeg" alt="Crear cuenta de paciente" loading="lazy">
+            <img src="img/login.jpeg" alt="Inicio de sesión" loading="lazy">
+            <img src="img/bdhesh.jpeg" alt="Diagrama de la base de datos" loading="lazy">
+          </div>
+          <div class="links"><a href="https://github.com/ElFlac01/Consultorio_Dental.git">Código</a></div>
+        </div></div></div>
+      </article>
+
+      <article class="project">
+        <button class="p-head" aria-expanded="false">
+          <div class="thumb" style="--g:linear-gradient(135deg,#d8b98a,#a9774a)"></div>
+          <div><h3>Healty School</h3><small>Aplicacion Web · 2026</small></div>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="p-body"><div class="p-inner"><div>
+          <p>Sitio web para mmejorar tu bienestar fisica, te calcula tu IMC y contiene videos donde te indica que ejercicios hacer para no atrofiarte cuando estas mucho tiempo inactivo.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>Responsivo</span><span>php</span><span>phpMyAdmin</span><span>MySQL</span><span>JavaScript</span><span>API</span></div>
+          <div class="gallery">
+            <img src="img/hs.jpeg" alt="Página de inicio" loading="lazy">
+            <img src="img/hs2.jpeg" alt="Video educativo y sobre nosotros" loading="lazy">
+            <img src="img/servicios.jpeg" alt="Áreas especializadas" loading="lazy">
+            <img src="img/programas.jpeg" alt="Mapa de ubicación" loading="lazy">
+            <img src="img/contacto.jpeg" alt="Agendar cita sin sesión iniciada" loading="lazy">
+            <img src="img/imc.jpeg" alt="Ver citas sin sesión iniciada" loading="lazy">
+            <img src="img/pausa.jpeg" alt="Formulario para agendar cita" loading="lazy">
+            <img src="img/pausa2.jpeg" alt="Lista de citas del paciente" loading="lazy">
+            <img src="img/registro.jpeg" alt="Crear cuenta de paciente" loading="lazy">
+            <img src="img/inicios.jpeg" alt="Inicio de sesión" loading="lazy">
+            <img src="img/bdhs.jpeg" alt="Diagrama de la base de datos" loading="lazy">
+          </div>
+          <div class="links"><a href="https://github.com/ElFlac01/Healty-School.git">Código</a></div>
+        </div></div></div>
+      </article>
+
+      <article class="project">
+        <button class="p-head" aria-expanded="false">
+          <div class="thumb" style="--g:linear-gradient(135deg,#5ec4b6,#2c7a8c)"></div>
+          <div><h3>SPI</h3><small>Catalogo o Tienda Digital · 2026</small></div>
+          <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="p-body"><div class="p-inner"><div>
+          <p>Catalgo web donde esta organizado, visualización de productos, carrito de compras y generacion de pedidos mediante WhatsApp</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>API</span><span>php</span><span>phpMyAdmin</span><span>MySQL</span><span>Responsivo</span></div>
+          <div class="gallery">
+            <img src="img/spi.jpeg" alt="Página de inicio" loading="lazy">
+            <img src="img/spi1.jpeg" alt="Video educativo y sobre nosotros" loading="lazy">
+            <img src="img/spi2.jpeg" alt="Áreas especializadas" loading="lazy">
+            <img src="img/spi3.jpeg" alt="Mapa de ubicación" loading="lazy">
+            <img src="img/spi4.jpeg" alt="Agendar cita sin sesión iniciada" loading="lazy">
+            <img src="img/spi5.jpeg" alt="Ver citas sin sesión iniciada" loading="lazy">
+            <img src="img/spi6.jpeg" alt="Formulario para agendar cita" loading="lazy">
+            <img src="img/spi7.jpeg" alt="Lista de citas del paciente" loading="lazy">
+            <img src="img/spi8.jpeg" alt="Crear cuenta de paciente" loading="lazy">
+            <img src="img/spi9.jpeg" alt="Inicio de sesión" loading="lazy">
+            <img src="img/spi10.jpeg" alt="Diagrama de la base de datos" loading="lazy">
+            <img src="img/spi11.jpeg" alt="Inicio de sesión" loading="lazy">
+            <img src="img/spi12.jpeg" alt="Diagrama de la base de datos" loading="lazy">
+            <img src="img/bdspi.jpeg" alt="Diagrama de la base de datos" loading="lazy">
+          </div>
+          <div class="links"><a href="https://github.com/ElFlac01/SPI.git">Código</a></div>
+        </div></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <h2>Trabajemos juntos</h2>
+      <p>Si tienes una vacante o un proyecto en mente, escríbeme.</p>
+      <a class="mail" href="mailto:htleo1816@gmail.com">htleo1816@gmail.com</a>
+      <div class="social">
+        <a href="#">LinkedIn</a><a href="#">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="lb"><img alt=""></dialog>
+
+<footer><div class="wrap">© <span id="year"></span> Leonardo Herrera Trinidad</div></footer>
+
+<script>
+// Menú móvil
+const menu=document.getElementById('menu'), links=document.getElementById('links');
+menu.addEventListener('click',()=>{
+  const open=links.classList.toggle('open');
+  menu.setAttribute('aria-expanded',open);
+});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+// Tema claro/oscuro
+const root=document.documentElement;
+document.getElementById('theme').addEventListener('click',()=>{
+  const dark=root.dataset.theme?root.dataset.theme==='dark':!matchMedia('(prefers-color-scheme: light)').matches;
+  root.dataset.theme=dark?'light':'dark';
+});
+
+// Proyectos desplegables
+document.querySelectorAll('.p-head').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement, open=item.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);
+  });
+});
+
+// Enlace activo según la sección visible
+const navLinks=[...links.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+
+// Ampliar imágenes
+const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+document.querySelectorAll('.gallery img').forEach(im=>im.addEventListener('click',()=>{lbImg.src=im.src;lbImg.alt=im.alt;lb.showModal()}));
+lb.addEventListener('click',()=>lb.close());
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
